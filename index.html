@@ -1,0 +1,1337 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth dark">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Anjani Spring Co. | Precision Industrial Springs Manufacturer | ISO 9001:2015</title>
+    <meta name="description" content="Anjani Spring Co. designs & manufactures precision compression, tension, torsion, die & conical springs for automotive, railway, defense and industrial applications. ISO 9001:2015 certified, 25+ years of engineering excellence." />
+    <meta name="keywords" content="spring manufacturer, industrial springs, compression springs, torsion springs, die springs, precision engineering, ISO 9001 spring company" />
+    <link rel="icon" type="image/png" href="uploads/logo-icon.png" />
+
+    <!-- Fonts & Icons -->
+
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet" />
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Inter', 'sans-serif'], display: ['Space Grotesk', 'sans-serif'] },
+                    colors: {
+                        brand: {
+                            primary: 'var(--theme-primary)',
+                            primaryDark: 'var(--theme-primary-dark)'
+                        }
+                    },
+                    animation: { 'pulse-soft': 'pulseSoft 3s ease-in-out infinite' },
+                    keyframes: { pulseSoft: { '0%,100%': { opacity: '0.8', transform: 'scale(1)' }, '50%': { opacity: '1', transform: 'scale(1.02)' } } }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* ── Dynamic Theme Variables ── */
+        :root {
+            /* Brand gold — sampled from the Anjani Spring Co. mark */
+            --theme-primary: #C6A15B;
+            --theme-primary-dark: #A17F3C;
+            --theme-gradient-start: #C6A15B;
+            --theme-gradient-end: #E8CD8A;
+            --theme-bg-light: #0A121D;
+            --theme-bg-dark: #0A121D;
+            --theme-panel-light: rgba(18, 28, 42, 0.6);
+            --theme-panel-dark: rgba(18, 28, 42, 0.65);
+            --theme-glow: rgba(198, 161, 91, 0.35);
+            --theme-bg-dark-gradient: radial-gradient(circle at 25% 12%, #1C2B40 0%, #14202F 35%, #0B0E14 70%, #07090D 100%);
+
+            /* Process section — brushed steel/silver (the ribbon) */
+            --theme-accent2: #7C8FA6;
+            --theme-accent2-dark: #5C6E82;
+            --theme-accent2-end: #C4D2DE;
+            --theme-accent2-glow: rgba(124, 143, 166, 0.35);
+
+            /* Products section — warm bronze/copper */
+            --theme-accent3: #A6693C;
+            --theme-accent3-dark: #7C4C28;
+            --theme-accent3-end: #D9A066;
+            --theme-accent3-glow: rgba(166, 105, 60, 0.35);
+
+            /* About section — deep richer gold */
+            --theme-accent4: #B8860B;
+            --theme-accent4-dark: #8A6408;
+            --theme-accent4-end: #F0C86E;
+            --theme-accent4-glow: rgba(184, 134, 11, 0.35);
+
+            /* Industries / Testimonials section — warm rust/terracotta (breaks up the blue-steel repetition) */
+            --theme-accent5: #B5563C;
+            --theme-accent5-dark: #8C3F2A;
+            --theme-accent5-end: #E0977A;
+            --theme-accent5-glow: rgba(181, 86, 60, 0.32);
+        }
+
+        /* ── Reset & Base ── */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            transition: background-color 1s ease-in-out, color 0.4s ease;
+            overflow-x: hidden;
+            font-family: 'Inter', sans-serif;
+            -webkit-font-smoothing: antialiased;
+            background-color: var(--theme-bg-light);
+            color: #0f172a;
+        }
+.dark body {
+    color: #F1E9DE;
+}
+        body::before {
+    content: "";
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    /* Subtle grain texture — kept very light so the page reads clean, not muddy */
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+    opacity: 0.02;
+    pointer-events: none;
+    z-index: 0;
+}
+        .dark body { 
+            background: var(--theme-bg-dark-gradient); 
+            color: #F1E9DE;
+        }
+        
+        .dark .canvas-overlay { 
+            background: radial-gradient(circle at center, transparent 20%, var(--theme-bg-dark) 100%); 
+        }
+
+        /* ── Floating Glow Orbs (background animation) ── */
+        .glow-orb {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(60px);
+            pointer-events: none;
+            z-index: 0;
+            opacity: 0.35;
+            transition: background 1.2s ease-in-out;
+        }
+        .orb-1 { width: 420px; height: 420px; top: -10%; left: -8%; background: var(--theme-gradient-start); animation: floatOrb1 16s ease-in-out infinite; }
+        .orb-2 { width: 380px; height: 380px; bottom: -12%; right: -6%; background: var(--theme-gradient-end); animation: floatOrb2 20s ease-in-out infinite; }
+        .orb-3 { width: 300px; height: 300px; top: 45%; left: 60%; background: var(--theme-primary); animation: floatOrb3 24s ease-in-out infinite; opacity: 0.14; }
+        .orb-4 { width: 340px; height: 340px; top: 62%; left: -10%; background: var(--theme-accent5); animation: floatOrb2 22s ease-in-out infinite; opacity: 0.12; }
+        .glow-orb { opacity: 0.12; }
+        .dark .glow-orb { opacity: 0.22; }
+
+        @keyframes floatOrb1 {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            50% { transform: translate(60px, 40px) scale(1.15); }
+        }
+        @keyframes floatOrb2 {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            50% { transform: translate(-50px, -30px) scale(1.1); }
+        }
+        @keyframes floatOrb3 {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            50% { transform: translate(-40px, 50px) scale(1.2); }
+        }
+        
+        .dynamic-color { transition: color 1s ease-in-out, background-color 1s ease-in-out, border-color 1s ease-in-out, box-shadow 1s ease-in-out; }
+
+        /* ── Scrollbar ── */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: var(--theme-bg-dark); }
+        ::-webkit-scrollbar-thumb { background: var(--theme-primary); border-radius: 10px; }
+
+        /* ── Scroll Progress Bar ── */
+        #scroll-progress {
+            position: fixed; top: 0; left: 0; height: 3px;
+            background: linear-gradient(90deg, var(--theme-gradient-start), var(--theme-gradient-end));
+            z-index: 999; width: 0%; transition: width 0.08s linear;
+        }
+
+        /* ── Glass Panels & Touching Effects ── */
+        .glass-panel {
+            position: relative;
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            background: #FFFFFF;
+            border: 1px solid rgba(226, 232, 240, 0.9);
+            box-shadow: 0 2px 16px -6px rgba(15, 23, 42, 0.06);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1), background 1s ease-in-out;
+            z-index: 10; overflow: hidden;
+        }
+        .dark .glass-panel {
+            background: var(--theme-panel-dark);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.4);
+        }
+
+        .glass-panel::before {
+            content: ''; position: absolute; inset: 0;
+            background: linear-gradient(135deg, var(--theme-gradient-start) 0%, transparent 100%);
+            opacity: 0.03; transition: opacity 0.4s ease; z-index: -1; pointer-events: none;
+        }
+        .dark .glass-panel::before { opacity: 0.08; }
+
+        /* Mobile-friendly touch/hover */
+        @media (hover: hover) {
+            .interactive-box:hover {
+                transform: translateY(-6px) scale(1.02);
+                border-color: var(--theme-primary);
+                box-shadow: 0 20px 40px -10px var(--theme-glow);
+            }
+            .interactive-box:hover::before { opacity: 0.15; }
+            .dark .interactive-box:hover::before { opacity: 0.25; }
+            .interactive-box:hover .box-icon { transform: translateY(-4px) scale(1.1); }
+        }
+        .interactive-box:active { transform: scale(0.98); }
+        .interactive-box .box-icon { transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1); }
+
+        /* ── Typography & Effects ── */
+        .gradient-text {
+            background: linear-gradient(135deg, var(--theme-gradient-start) 0%, var(--theme-gradient-end) 100%);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            transition: --theme-gradient-start 1s ease-in-out, --theme-gradient-end 1s ease-in-out;
+        }
+
+        .bg-clean-mesh {
+            background-image: radial-gradient(at 0% 0%, rgba(255, 255, 255, 0.05) 0px, transparent 50%),
+                              radial-gradient(at 100% 100%, rgba(255, 255, 255, 0.05) 0px, transparent 50%);
+        }
+
+        /* ── Rich Gradient Buttons & Accents (auto-applies to every brand-primary element) ── */
+        .bg-brand-primary {
+            background: linear-gradient(135deg, var(--theme-gradient-start) 0%, var(--theme-gradient-end) 100%) !important;
+            position: relative;
+            overflow: hidden;
+        }
+        .bg-brand-primary::after {
+            content: '';
+            position: absolute; top: 0; left: -75%;
+            width: 50%; height: 100%;
+            background: linear-gradient(120deg, transparent, rgba(255,255,255,0.35), transparent);
+            transform: skewX(-20deg);
+            transition: left 0.7s ease;
+        }
+        a.bg-brand-primary:hover::after, button.bg-brand-primary:hover::after { left: 130%; }
+
+        /* ── Themed Icon Badges (about/process cards) ── */
+        .theme-icon-box {
+            width: 3rem; height: 3rem; border-radius: 0.75rem;
+            background: linear-gradient(135deg, color-mix(in srgb, var(--theme-primary) 22%, transparent), color-mix(in srgb, var(--theme-gradient-end) 14%, transparent));
+            border: 1px solid color-mix(in srgb, var(--theme-primary) 35%, transparent);
+            transition: all 0.4s ease;
+        }
+        @media (min-width: 768px) { .theme-icon-box { width: 3.5rem; height: 3.5rem; } }
+        .interactive-box:hover .theme-icon-box {
+            background: linear-gradient(135deg, var(--theme-gradient-start), var(--theme-gradient-end));
+            border-color: transparent;
+            box-shadow: 0 8px 20px -6px var(--theme-glow);
+        }
+        .interactive-box:hover .theme-icon-box i { color: #fff !important; }
+
+        /* ── Richer Glass Panels with tinted accent edge ── */
+        .glass-panel { border-top: 1px solid color-mix(in srgb, var(--theme-primary) 25%, rgba(255,255,255,0.5)); }
+        .dark .glass-panel { border-top: 1px solid color-mix(in srgb, var(--theme-primary) 30%, transparent); }
+
+        /* ── Gradient Scrollbar ── */
+        ::-webkit-scrollbar-thumb { background: linear-gradient(var(--theme-gradient-start), var(--theme-gradient-end)) !important; }
+
+        /* ── Preloader ── */
+        #preloader { transition: opacity 0.6s ease, visibility 0.6s ease; }
+        #preloader.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+        .loader-spring {
+            width: 46px; height: 70px;
+            border: 5px solid var(--theme-primary);
+            border-radius: 50% / 20%;
+            border-top-color: transparent;
+            animation: springSpin 0.9s linear infinite, springSquish 1.6s ease-in-out infinite;
+            box-shadow: 0 0 25px var(--theme-glow);
+        }
+        @keyframes springSpin { to { transform: rotate(360deg); } }
+        @keyframes springSquish { 0%, 100% { height: 70px; } 50% { height: 50px; } }
+
+        /* ── Custom Cursor Glow (desktop/pointer-fine only) ── */
+        #cursor-glow {
+            position: fixed; top: 0; left: 0;
+            width: 260px; height: 260px;
+            border-radius: 50%;
+            background: radial-gradient(circle, var(--theme-glow) 0%, transparent 70%);
+            transform: translate(-50%, -50%);
+            pointer-events: none;
+            z-index: 40;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+            will-change: transform;
+        }
+        @media (pointer: fine) { #cursor-glow.active { opacity: 0.6; } }
+        @media (pointer: coarse) { #cursor-glow { display: none; } }
+
+        /* ── Sticky Floating CTA ── */
+        #sticky-cta {
+            position: fixed; bottom: 22px; right: 22px; z-index: 45;
+            transform: translateY(120px); opacity: 0;
+            transition: transform 0.5s cubic-bezier(.2,.8,.2,1), opacity 0.5s ease;
+        }
+        #sticky-cta.show { transform: translateY(0); opacity: 1; }
+        #sticky-cta a {
+            box-shadow: 0 10px 25px -8px var(--theme-glow);
+            animation: ctaPulse 2.6s ease-in-out infinite;
+        }
+        @keyframes ctaPulse {
+            0%, 100% { box-shadow: 0 10px 25px -8px var(--theme-glow); }
+            50% { box-shadow: 0 10px 35px -4px var(--theme-glow); }
+        }
+
+        /* ── 3D Tilt on Cards ── */
+        .tilt-card { transition: transform 0.15s ease-out, box-shadow 0.3s ease; transform-style: preserve-3d; }
+
+        /* ── Trust Marquee ── */
+        .marquee-track { display: flex; width: max-content; animation: marqueeScroll 32s linear infinite; }
+        @keyframes marqueeScroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+        .marquee-mask { -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+
+        /* ── Accent2: Secondary Section Color System (for visual variety between sections) ── */
+        .text-accent2 { color: var(--theme-accent2) !important; }
+        .gradient-text-accent2 {
+            background: linear-gradient(135deg, var(--theme-accent2) 0%, var(--theme-accent2-end) 100%);
+            -webkit-background-clip: text; background-clip: text; color: transparent;
+        }
+        .accent2-icon-box {
+            width: 3rem; height: 3rem; border-radius: 0.75rem;
+            background: linear-gradient(135deg, color-mix(in srgb, var(--theme-accent2) 22%, transparent), color-mix(in srgb, var(--theme-accent2-end) 14%, transparent));
+            border: 1px solid color-mix(in srgb, var(--theme-accent2) 35%, transparent);
+            transition: all 0.4s ease;
+        }
+        @media (min-width: 768px) { .accent2-icon-box { width: 3.5rem; height: 3.5rem; } }
+        .interactive-box:hover .accent2-icon-box {
+            background: linear-gradient(135deg, var(--theme-accent2), var(--theme-accent2-end));
+            border-color: transparent;
+            box-shadow: 0 8px 20px -6px var(--theme-accent2-glow);
+        }
+        .interactive-box:hover .accent2-icon-box i { color: #fff !important; }
+        .bg-accent2 {
+            background: linear-gradient(135deg, var(--theme-accent2) 0%, var(--theme-accent2-end) 100%) !important;
+            position: relative; overflow: hidden;
+        }
+        .bg-accent2::after {
+            content: ''; position: absolute; top: 0; left: -75%; width: 50%; height: 100%;
+            background: linear-gradient(120deg, transparent, rgba(255,255,255,0.35), transparent);
+            transform: skewX(-20deg); transition: left 0.7s ease;
+        }
+        .bg-accent2:hover::after { left: 130%; }
+        .border-accent2 { border-color: color-mix(in srgb, var(--theme-accent2) 45%, transparent) !important; }
+        .badge-accent2 {
+            background: color-mix(in srgb, var(--theme-accent2) 12%, transparent);
+            border: 1px solid color-mix(in srgb, var(--theme-accent2) 30%, transparent);
+        }
+        .badge-primary {
+            background: color-mix(in srgb, var(--theme-primary) 12%, transparent);
+            border: 1px solid color-mix(in srgb, var(--theme-primary) 30%, transparent);
+        }
+
+        /* ── Zone Divider (subtle color-shift band behind accent2 sections) ── */
+        .zone-accent2 {
+            position: relative;
+            background: radial-gradient(ellipse at 25% 0%, color-mix(in srgb, var(--theme-accent2) 16%, transparent) 0%, transparent 70%);
+            border-radius: 2rem;
+            padding: 3rem 1.5rem;
+        }
+        .zone-accent2 .glass-panel { border-top-color: color-mix(in srgb, var(--theme-accent2) 30%, rgba(255,255,255,0.5)); }
+        .dark .zone-accent2 .glass-panel { background: color-mix(in srgb, var(--theme-accent2) 14%, var(--theme-panel-dark)); }
+        .dark .zone-accent2 .glass-panel { border-top-color: color-mix(in srgb, var(--theme-accent2) 35%, transparent); }
+
+        /* ══════════════════════════════════════════════════════
+           Accent3 / Accent4 / Accent5 : Section Color Systems
+           (Same pattern as Accent2, giving every major section
+           its own light, legible color identity)
+           ══════════════════════════════════════════════════════ */
+
+        /* Accent3 — Products (teal) */
+        .text-accent3 { color: var(--theme-accent3) !important; }
+        .gradient-text-accent3 {
+            background: linear-gradient(135deg, var(--theme-accent3) 0%, var(--theme-accent3-end) 100%);
+            -webkit-background-clip: text; background-clip: text; color: transparent;
+        }
+        .accent3-icon-box {
+            width: 3rem; height: 3rem; border-radius: 0.75rem;
+            background: linear-gradient(135deg, color-mix(in srgb, var(--theme-accent3) 22%, transparent), color-mix(in srgb, var(--theme-accent3-end) 14%, transparent));
+            border: 1px solid color-mix(in srgb, var(--theme-accent3) 35%, transparent);
+            transition: all 0.4s ease;
+        }
+        @media (min-width: 768px) { .accent3-icon-box { width: 3.5rem; height: 3.5rem; } }
+        .interactive-box:hover .accent3-icon-box {
+            background: linear-gradient(135deg, var(--theme-accent3), var(--theme-accent3-end));
+            border-color: transparent;
+            box-shadow: 0 8px 20px -6px var(--theme-accent3-glow);
+        }
+        .interactive-box:hover .accent3-icon-box i { color: #fff !important; }
+        .bg-accent3 {
+            background: linear-gradient(135deg, var(--theme-accent3) 0%, var(--theme-accent3-end) 100%) !important;
+            position: relative; overflow: hidden;
+        }
+        .border-accent3 { border-color: color-mix(in srgb, var(--theme-accent3) 45%, transparent) !important; }
+        .badge-accent3 {
+            background: color-mix(in srgb, var(--theme-accent3) 12%, transparent);
+            border: 1px solid color-mix(in srgb, var(--theme-accent3) 30%, transparent);
+        }
+        .zone-accent3 {
+            position: relative;
+            background: radial-gradient(ellipse at 75% 0%, color-mix(in srgb, var(--theme-accent3) 16%, transparent) 0%, transparent 70%);
+            border-radius: 2rem;
+            padding: 3rem 1.5rem;
+        }
+        .zone-accent3 .glass-panel { border-top-color: color-mix(in srgb, var(--theme-accent3) 30%, rgba(255,255,255,0.5)); }
+        .dark .zone-accent3 .glass-panel { background: color-mix(in srgb, var(--theme-accent3) 14%, var(--theme-panel-dark)); }
+
+        /* Accent4 — About (amber) */
+        .text-accent4 { color: var(--theme-accent4) !important; }
+        .gradient-text-accent4 {
+            background: linear-gradient(135deg, var(--theme-accent4) 0%, var(--theme-accent4-end) 100%);
+            -webkit-background-clip: text; background-clip: text; color: transparent;
+        }
+        .accent4-icon-box {
+            width: 3rem; height: 3rem; border-radius: 0.75rem;
+            background: linear-gradient(135deg, color-mix(in srgb, var(--theme-accent4) 22%, transparent), color-mix(in srgb, var(--theme-accent4-end) 14%, transparent));
+            border: 1px solid color-mix(in srgb, var(--theme-accent4) 35%, transparent);
+            transition: all 0.4s ease;
+        }
+        @media (min-width: 768px) { .accent4-icon-box { width: 3.5rem; height: 3.5rem; } }
+        .interactive-box:hover .accent4-icon-box {
+            background: linear-gradient(135deg, var(--theme-accent4), var(--theme-accent4-end));
+            border-color: transparent;
+            box-shadow: 0 8px 20px -6px var(--theme-accent4-glow);
+        }
+        .interactive-box:hover .accent4-icon-box i { color: #fff !important; }
+        .badge-accent4 {
+            background: color-mix(in srgb, var(--theme-accent4) 12%, transparent);
+            border: 1px solid color-mix(in srgb, var(--theme-accent4) 30%, transparent);
+        }
+        .zone-accent4 {
+            position: relative;
+            background: radial-gradient(ellipse at 25% 0%, color-mix(in srgb, var(--theme-accent4) 16%, transparent) 0%, transparent 70%);
+            border-radius: 2rem;
+            padding: 3rem 1.5rem;
+        }
+        .zone-accent4 .glass-panel { border-top-color: color-mix(in srgb, var(--theme-accent4) 30%, rgba(255,255,255,0.5)); }
+        .dark .zone-accent4 .glass-panel { background: color-mix(in srgb, var(--theme-accent4) 14%, var(--theme-panel-dark)); }
+
+        /* Accent5 — Industries / Testimonials (rose) */
+        .text-accent5 { color: var(--theme-accent5) !important; }
+        .gradient-text-accent5 {
+            background: linear-gradient(135deg, var(--theme-accent5) 0%, var(--theme-accent5-end) 100%);
+            -webkit-background-clip: text; background-clip: text; color: transparent;
+        }
+        .accent5-icon-box {
+            width: 3rem; height: 3rem; border-radius: 0.75rem;
+            background: linear-gradient(135deg, color-mix(in srgb, var(--theme-accent5) 22%, transparent), color-mix(in srgb, var(--theme-accent5-end) 14%, transparent));
+            border: 1px solid color-mix(in srgb, var(--theme-accent5) 35%, transparent);
+            transition: all 0.4s ease;
+        }
+        @media (min-width: 768px) { .accent5-icon-box { width: 3.5rem; height: 3.5rem; } }
+        .interactive-box:hover .accent5-icon-box {
+            background: linear-gradient(135deg, var(--theme-accent5), var(--theme-accent5-end));
+            border-color: transparent;
+            box-shadow: 0 8px 20px -6px var(--theme-accent5-glow);
+        }
+        .interactive-box:hover .accent5-icon-box i { color: #fff !important; }
+        .badge-accent5 {
+            background: color-mix(in srgb, var(--theme-accent5) 12%, transparent);
+            border: 1px solid color-mix(in srgb, var(--theme-accent5) 30%, transparent);
+        }
+        .zone-accent5 {
+            position: relative;
+            background: radial-gradient(ellipse at 75% 0%, color-mix(in srgb, var(--theme-accent5) 15%, transparent) 0%, transparent 70%);
+            border-radius: 2rem;
+            padding: 3rem 1.5rem;
+        }
+        .zone-accent5 .glass-panel { border-top-color: color-mix(in srgb, var(--theme-accent5) 30%, rgba(255,255,255,0.5)); }
+        .dark .zone-accent5 .glass-panel { background: color-mix(in srgb, var(--theme-accent5) 13%, var(--theme-panel-dark)); }
+
+        /* ── Card Tones: White / Steel / Bronze / Gold background finishes ──
+             Gives individual card boxes a distinct metallic/clean finish so a
+             grid of cards doesn't read as one flat repeated color. */
+        .tone-white {
+            background: linear-gradient(160deg, #FFFFFF 0%, #F3F0E8 100%) !important;
+        }
+        .dark .tone-white {
+            background: linear-gradient(160deg, rgba(241,233,222,0.14) 0%, var(--theme-panel-dark) 65%) !important;
+            border-top-color: rgba(241,233,222,0.55) !important;
+        }
+        .tone-white h3, .tone-white p:not(.count-up), .tone-white span:not(.gradient-text):not(.gradient-text-accent2):not(.gradient-text-accent3):not(.gradient-text-accent4):not(.gradient-text-accent5) {
+            color: #14181f;
+        }
+        .dark .tone-white h3 { color: #ffffff; }
+        .dark .tone-white p:not(.count-up), .dark .tone-white span:not(.gradient-text):not(.gradient-text-accent2):not(.gradient-text-accent3):not(.gradient-text-accent4):not(.gradient-text-accent5) { color: #E7E1D6; }
+
+        .tone-steel {
+            background: linear-gradient(160deg, color-mix(in srgb, var(--theme-accent2) 16%, #FFFFFF) 0%, #FFFFFF 100%) !important;
+            border-top-color: color-mix(in srgb, var(--theme-accent2) 45%, rgba(255,255,255,0.5)) !important;
+        }
+        .dark .tone-steel {
+            background: linear-gradient(160deg, color-mix(in srgb, var(--theme-accent2) 26%, var(--theme-panel-dark)) 0%, var(--theme-panel-dark) 100%) !important;
+            border-top-color: color-mix(in srgb, var(--theme-accent2) 45%, transparent) !important;
+        }
+
+        .tone-bronze {
+            background: linear-gradient(160deg, color-mix(in srgb, var(--theme-accent3) 16%, #FFFFFF) 0%, #FFFFFF 100%) !important;
+            border-top-color: color-mix(in srgb, var(--theme-accent3) 45%, rgba(255,255,255,0.5)) !important;
+        }
+        .dark .tone-bronze {
+            background: linear-gradient(160deg, color-mix(in srgb, var(--theme-accent3) 26%, var(--theme-panel-dark)) 0%, var(--theme-panel-dark) 100%) !important;
+            border-top-color: color-mix(in srgb, var(--theme-accent3) 45%, transparent) !important;
+        }
+
+        .tone-gold {
+            background: linear-gradient(160deg, color-mix(in srgb, var(--theme-primary) 16%, #FFFFFF) 0%, #FFFFFF 100%) !important;
+            border-top-color: color-mix(in srgb, var(--theme-primary) 45%, rgba(255,255,255,0.5)) !important;
+        }
+        .dark .tone-gold {
+            background: linear-gradient(160deg, color-mix(in srgb, var(--theme-primary) 26%, var(--theme-panel-dark)) 0%, var(--theme-panel-dark) 100%) !important;
+            border-top-color: color-mix(in srgb, var(--theme-primary) 45%, transparent) !important;
+        }
+
+        /* ── Mobile Polish ── */
+        html { -webkit-text-size-adjust: 100%; }
+        body { -webkit-tap-highlight-color: transparent; }
+        img, iframe, video { max-width: 100%; }
+
+        @media (max-width: 640px) {
+            .glass-panel { border-radius: 1rem; }
+            section { scroll-margin-top: 4.5rem; }
+        }
+
+        @media (max-width: 380px) {
+            h1 { font-size: 2rem !important; line-height: 1.15 !important; }
+            h2 { font-size: 1.5rem !important; }
+            .grid.grid-cols-2 { gap: 0.75rem !important; }
+        }
+
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        .slider-card { scroll-snap-align: center; }
+
+        /* ── Marquee / Ticker ── */
+        .ticker-wrap {
+            overflow: hidden; white-space: nowrap; position: relative; width: 100%;
+            mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+            -webkit-mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+        }
+        .ticker { display: inline-block; animation: tickerScroll 35s linear infinite; }
+        @keyframes tickerScroll { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+
+        /* ── 3D Canvas Clean Overlay ── */
+        #canvas-wrapper { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 1; }
+        #canvas-3d-container { width: 100%; height: 100%; pointer-events: auto; transition: opacity 0.4s; }
+        .canvas-overlay { position: absolute; inset: 0; pointer-events: none; z-index: 2; transition: background 1s ease-in-out; }
+        .light .canvas-overlay { background: radial-gradient(circle at center, rgba(255,255,255,0.7) 0%, var(--theme-bg-light) 100%); }
+        .dark .canvas-overlay { background: radial-gradient(circle at center, transparent 10%, var(--theme-bg-dark) 100%); }
+    </style>
+</head>
+
+<body class="bg-clean-mesh">
+
+    <!-- ─── PRELOADER ─── -->
+    <div id="preloader" class="fixed inset-0 z-[100] flex flex-col items-center justify-center gap-5" style="background: var(--theme-bg-dark);">
+        <div class="loader-spring"></div>
+        <p class="text-[10px] md:text-xs uppercase tracking-[0.3em] font-bold text-slate-300">Engineering Precision…</p>
+    </div>
+
+    <!-- ─── CURSOR GLOW (desktop only) ─── -->
+    <div id="cursor-glow"></div>
+
+    <div class="glow-orb orb-1"></div>
+    <div class="glow-orb orb-2"></div>
+    <div class="glow-orb orb-3"></div>
+    <div class="glow-orb orb-4"></div>
+
+    <div id="scroll-progress" class="dynamic-color"></div>
+
+    <!-- ─── 3D CANVAS ─── -->
+    <div id="canvas-wrapper">
+        <div id="canvas-3d-container" class="cursor-grab active:cursor-grabbing"></div>
+        <div class="canvas-overlay"></div>
+    </div>
+
+    <!-- ─── NAV ─── -->
+    <nav class="fixed top-0 w-full z-50 glass-panel border-b border-slate-200 dark:border-white/5 transition-all duration-300 rounded-none">
+        <div class="max-w-7xl mx-auto px-4 md:px-6 h-20 flex items-center justify-between">
+            <!-- Logo Left-Aligned -->
+            <a href="#" class="flex items-center gap-2.5 md:gap-3 group z-20">
+                <img src="uploads/logo.jpeg" alt="Anjani Spring Co. logo" class="h-12 md:h-14 w-auto rounded-md drop-shadow-[0_2px_14px_rgba(198,161,91,0.3)] transition-transform duration-300 group-hover:scale-105" />
+                <!-- <h1 class="text-lg md:text-2xl font-bold font-display tracking-tighter text-white leading-none transition">
+                    ANJANI<span class="text-brand-primary dynamic-color">SPRING</span>
+                    <span class="block text-[9px] md:text-[10px] tracking-[0.3em] font-semibold text-slate-300 mt-0.5">CO.</span>
+                </h1> -->
+            </a>
+
+            <!-- Desktop Links -->
+            <div class="hidden lg:flex items-center gap-8 text-sm font-bold z-20">
+                <a href="#about" class="text-slate-800 hover:text-brand-primary dark:text-slate-200 dark:hover:text-white transition duration-200 dynamic-color">About</a>
+                <a href="#products" class="text-slate-800 hover:text-brand-primary dark:text-slate-200 dark:hover:text-white transition duration-200 dynamic-color">Products</a>
+                <a href="#industries" class="text-slate-800 hover:text-brand-primary dark:text-slate-200 dark:hover:text-white transition duration-200 dynamic-color">Industries</a>
+                <a href="#process" class="text-slate-800 hover:text-brand-primary dark:text-slate-200 dark:hover:text-white transition duration-200 dynamic-color">Process</a>
+                <a href="#testimonials" class="text-slate-800 hover:text-brand-primary dark:text-slate-200 dark:hover:text-white transition duration-200 dynamic-color">Reviews</a>
+                <a href="#contact" class="text-slate-800 hover:text-brand-primary dark:text-slate-200 dark:hover:text-white transition duration-200 dynamic-color">Contact</a>
+            </div>
+
+            <!-- Contact -->
+            <div class="flex items-center gap-3 z-20">
+                <a href="tel:+911234567890" class="hidden sm:flex items-center gap-2 px-3 py-2 rounded-full bg-white/10 border border-white/10 text-slate-100 hover:bg-brand-primary hover:text-slate-900 transition-all duration-300 shadow-sm text-xs font-bold">
+                    <i class="fa-solid fa-phone text-brand-primary dynamic-color"></i>
+                    <span class="hidden xl:inline">+91 12345 67890</span>
+                </a>
+                <a href="#contact" class="lg:hidden flex items-center justify-center p-2.5 rounded-full bg-brand-primary dynamic-color text-slate-900 shadow-sm" aria-label="Contact us">
+                    <i class="fa-solid fa-paper-plane text-base"></i>
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ─── 1. HERO SECTION ─── -->
+    <div class="relative z-10 pt-24 md:pt-32 pb-8 md:pb-12 px-4 md:px-6">
+        <section class="min-h-[50vh] flex flex-col items-center justify-center text-center max-w-5xl mx-auto relative z-10" data-aos="fade-up" data-aos-duration="1000">
+            
+            <div class="inline-flex items-center gap-2 px-4 md:px-5 py-1.5 rounded-full glass-panel text-[10px] md:text-xs font-bold text-slate-900 dark:text-white mb-6 md:mb-8 uppercase tracking-widest shadow-sm animate-pulse-soft">
+                <i class="fa-solid fa-gem text-brand-primary dynamic-color"></i>
+                ISO 9001:2015 Certified · 25+ Years of Spring Engineering
+            </div>
+
+            <h1 class="text-4xl md:text-6xl lg:text-7xl font-bold font-display tracking-tight mb-6 md:mb-8 leading-[1.1] text-slate-900 dark:text-white drop-shadow-sm">
+                Springs Built to<br />
+                Outlast the <span class="gradient-text dynamic-color break-words">Toughest Conditions</span>.
+            </h1>
+
+            <p class="text-base md:text-xl text-slate-700 dark:text-slate-200 max-w-2xl mx-auto mb-8 md:mb-12 leading-relaxed font-medium px-2">
+                From compression to torsion, we design and manufacture custom-spec industrial springs engineered to survive 10 million+ dynamic load cycles — without compromise.
+            </p>
+
+            <div class="flex flex-col sm:flex-row justify-center items-center gap-4 w-full px-4 sm:px-0">
+                <a href="#contact" class="w-full sm:w-auto px-8 py-3.5 bg-brand-primary hover:bg-brand-primaryDark dynamic-color text-white font-bold rounded-xl transition-all duration-300 text-center shadow-lg hover:shadow-xl hover:-translate-y-1">
+                    <i class="fa-solid fa-paper-plane mr-2"></i>Request a Quote
+                </a>
+                <a href="#products" class="w-full sm:w-auto px-8 py-3.5 glass-panel text-slate-900 dark:text-white font-bold rounded-xl transition-all duration-300 text-center hover:brightness-110">
+                    Explore Our Products
+                </a>
+            </div>
+        </section>
+    </div>
+
+    <!-- ─── 2. TICKER TAPE ─── -->
+    <div class="py-4 border-y border-slate-200 dark:border-white/5 bg-slate-50/50 dark:bg-black/20 overflow-hidden relative z-10">
+        <div class="ticker-wrap">
+            <div class="ticker flex items-center gap-12 md:gap-16 text-[10px] md:text-xs font-bold uppercase tracking-widest text-slate-700 dark:text-slate-200">
+                <span>⚙️ Precision CNC Coiling</span>
+                <span>✦ ISO 9001:2015 Certified</span>
+                <span>⚙️ Inconel · Chrome Silicon · Carbon Steel</span>
+                <span>✦ 10M+ Cycle Endurance</span>
+                <span>⚙️ Custom Geometries</span>
+                <span>✦ Global Supply Chain</span>
+                <span>⚙️ Precision CNC Coiling</span>
+                <span>✦ ISO 9001:2015 Certified</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- ─── 3. MANUFACTURING VIDEO ─── -->
+    <section class="py-16 md:py-24 px-4 relative z-10" data-aos="fade-up">
+        <div class="text-center max-w-2xl mx-auto mb-8 md:mb-10">
+            <span class="text-brand-primary dynamic-color text-[10px] md:text-xs font-bold uppercase tracking-widest px-3 py-1 rounded">Inside The Factory</span>
+            <h2 class="text-2xl md:text-3xl font-bold font-display text-slate-900 dark:text-white mt-3">Precision in <span class="gradient-text dynamic-color">Every Coil</span></h2>
+        </div>
+        <div class="max-w-5xl mx-auto glass-panel overflow-hidden shadow-2xl rounded-2xl">
+            <div class="aspect-video w-full relative group">
+                <!--
+                    Self-hosted video — no YouTube required.
+                    1) Put your video file in a folder next to this HTML, e.g.  assets/factory-video.mp4
+                    2) Update the src="" paths below to match your filename.
+                    3) For best quality without a huge file size: export as H.264 MP4,
+                       1920x1080, ~8–12 Mbps bitrate. Add a .webm copy too (optional) —
+                       browsers pick whichever they support best, both at full quality.
+                    4) autoplay + loop + muted + playsinline = plays itself instantly,
+                       loops forever, no click needed, and works on mobile too.
+                -->
+                <video
+                    id="factory-video"
+                    class="w-full h-full object-cover"
+                    poster="uploads/factory-poster.jpg"
+                    autoplay
+                    muted
+                    loop
+                    playsinline
+                    preload="auto"
+                >
+                    <source src="uploads/intro.mp4" type="video/webm" />
+                    <source src="uploads/intro.mp4" type="video/mp4" />
+                    Your browser does not support the video tag.
+                </video>
+
+                <!-- Sound toggle — video starts muted (required for autoplay), viewer can turn audio on -->
+                <button
+                    id="video-sound-toggle"
+                    aria-label="Toggle video sound"
+                >
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ─── MAIN CONTENT WRAPPER ─── -->
+    <div class="relative z-10 px-4 md:px-6 flex flex-col gap-16 md:gap-24 pt-12 pb-12 md:pb-16">
+
+        <!-- ─── 4. STATS BOXES ─── -->
+        <section class="max-w-5xl mx-auto w-full" data-aos="fade-up">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6 text-left">
+                <div class="glass-panel tone-white interactive-box tilt-card p-4 md:p-6 rounded-2xl cursor-pointer">
+                    <p class="text-2xl md:text-3xl font-bold font-display text-brand-primary dynamic-color count-up" data-target="0.05" data-decimals="2" data-suffix="">0.00</p>
+                    <p class="text-[10px] md:text-xs text-slate-700 dark:text-slate-200 mt-1 uppercase tracking-wider font-bold">Max Dev (mm)</p>
+                </div>
+                <div class="glass-panel tone-steel interactive-box tilt-card p-4 md:p-6 rounded-2xl cursor-pointer">
+                    <p class="text-2xl md:text-3xl font-bold font-display text-brand-primary dynamic-color count-up" data-target="10" data-decimals="0" data-suffix="M+">0M+</p>
+                    <p class="text-[10px] md:text-xs text-slate-700 dark:text-slate-200 mt-1 uppercase tracking-wider font-bold">Fatigue Cycles</p>
+                </div>
+                <div class="glass-panel tone-bronze interactive-box tilt-card p-4 md:p-6 rounded-2xl cursor-pointer">
+                    <p class="text-2xl md:text-3xl font-bold font-display text-brand-primary dynamic-color count-up" data-target="1200" data-decimals="0" data-suffix="°C">0°C</p>
+                    <p class="text-[10px] md:text-xs text-slate-700 dark:text-slate-200 mt-1 uppercase tracking-wider font-bold">Heat Treated</p>
+                </div>
+                <div class="glass-panel tone-gold interactive-box tilt-card p-4 md:p-6 rounded-2xl cursor-pointer">
+                    <p class="text-2xl md:text-3xl font-bold font-display text-brand-primary dynamic-color count-up" data-target="100" data-decimals="0" data-suffix="%">0%</p>
+                    <p class="text-[10px] md:text-xs text-slate-700 dark:text-slate-200 mt-1 uppercase tracking-wider font-bold">Ultrasonic</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ─── 5. PRODUCTS / PORTFOLIO (SLIDER) ─── -->
+        <section id="products" class="max-w-screen-2xl mx-auto overflow-hidden w-full zone-accent3">
+            <div class="text-center max-w-3xl mx-auto mb-8 md:mb-14" data-aos="fade-up">
+                <span class="text-accent3 badge-accent3 text-[10px] md:text-xs font-bold uppercase tracking-widest px-3 py-1 rounded-full">Capabilities</span>
+                <h2 class="text-3xl md:text-4xl font-bold font-display text-slate-900 dark:text-white mt-3 uppercase tracking-wider">Our <span class="gradient-text-accent3">Advanced Spring</span> Portfolio</h2>
+            </div>
+
+            <!-- Mobile Swipe Hint -->
+            <div class="flex md:hidden items-center justify-center gap-3 text-slate-500 dark:text-slate-400 text-[10px] font-bold uppercase tracking-widest mb-4 animate-pulse">
+                <i class="fa-solid fa-arrow-left-long"></i>
+                <span>Swipe to explore</span>
+                <i class="fa-solid fa-arrow-right-long"></i>
+            </div>
+
+            <div class="relative" data-aos="fade-up" data-aos-delay="100">
+                
+                <!-- Left Navigation Arrow -->
+                <button onclick="document.getElementById('product-slider').scrollBy({left: -400, behavior: 'smooth'})" 
+                        class="absolute left-0 md:left-8 top-1/2 -translate-y-1/2 z-20 w-12 h-12 rounded-full glass-panel flex items-center justify-center text-slate-900 dark:text-white hover:text-brand-primary dynamic-color shadow-xl border border-white/20 hidden md:flex hover:scale-110 transition-transform">
+                    <i class="fa-solid fa-chevron-left text-lg"></i>
+                </button>
+
+                <!-- Slider Container -->
+                <div id="product-slider" class="flex gap-6 overflow-x-auto snap-x snap-mandatory no-scrollbar px-4 md:px-12 pb-12 pt-4 scroll-smooth">
+                    
+                    <!-- Card 1: Compression (FIRST) -->
+                    <div class="slider-card min-w-[85vw] sm:min-w-[350px] md:min-w-[400px] glass-panel interactive-box p-6 md:p-8 rounded-2xl cursor-pointer flex flex-col relative group">
+                        <div class="w-full aspect-square relative rounded-xl overflow-hidden flex items-center justify-center bg-white border border-slate-200 dark:border-white/10 p-4 mb-6 shadow-inner transition-colors duration-500 group-hover:border-brand-primary/30">
+                            <div class="absolute inset-0 bg-brand-primary/0 group-hover:bg-brand-primary/5 transition-colors duration-500 z-10 pointer-events-none"></div>
+                            <img src="uploads/compression.jpeg" alt="Compression Springs" class="w-full h-full object-contain mix-blend-multiply contrast-125 drop-shadow-2xl group-hover:scale-110 transition-transform duration-700 ease-out" />
+                        </div>
+                        <h3 class="text-xl md:text-2xl font-bold mb-2 text-slate-900 dark:text-white uppercase tracking-wide">Compression Springs</h3>
+                        <p class="text-[10px] md:text-xs font-bold mb-4 uppercase tracking-widest text-brand-primary dynamic-color">Linear Force Dist.</p>
+                        <p class="text-slate-700 dark:text-slate-300 text-xs md:text-sm leading-relaxed font-medium mt-auto">Optimize resistance in linear movement. High force density and precision tolerance coiling for severe dynamic cycles.</p>
+                    </div>
+
+                    <!-- Card 2: Tension -->
+                    <div class="slider-card min-w-[85vw] sm:min-w-[350px] md:min-w-[400px] glass-panel interactive-box p-6 md:p-8 rounded-2xl cursor-pointer flex flex-col relative group">
+                        <div class="w-full aspect-square relative rounded-xl overflow-hidden flex items-center justify-center bg-white border border-slate-200 dark:border-white/10 p-4 mb-6 shadow-inner transition-colors duration-500 group-hover:border-brand-primary/30">
+                            <div class="absolute inset-0 bg-brand-primary/0 group-hover:bg-brand-primary/5 transition-colors duration-500 z-10 pointer-events-none"></div>
+                            <img src="uploads/tension.jpeg" alt="Tension Springs" class="w-full h-full object-contain mix-blend-multiply contrast-125 drop-shadow-2xl group-hover:scale-110 transition-transform duration-700 ease-out" />
+                        </div>
+                        <h3 class="text-xl md:text-2xl font-bold mb-2 text-slate-900 dark:text-white uppercase tracking-wide">Tension Springs</h3>
+                        <p class="text-[10px] md:text-xs font-bold mb-4 uppercase tracking-widest text-brand-primary dynamic-color">Controlled Load Return</p>
+                        <p class="text-slate-700 dark:text-slate-300 text-xs md:text-sm leading-relaxed font-medium mt-auto">Engineered for linear pull mechanics. Featuring precise loop configurations for versatile integration and zero-fail retention.</p>
+                    </div>
+
+                    <!-- Card 3: Torsion -->
+                    <div class="slider-card min-w-[85vw] sm:min-w-[350px] md:min-w-[400px] glass-panel interactive-box p-6 md:p-8 rounded-2xl cursor-pointer flex flex-col relative group">
+                        <div class="w-full aspect-square relative rounded-xl overflow-hidden flex items-center justify-center bg-white border border-slate-200 dark:border-white/10 p-4 mb-6 shadow-inner transition-colors duration-500 group-hover:border-brand-primary/30">
+                            <div class="absolute inset-0 bg-brand-primary/0 group-hover:bg-brand-primary/5 transition-colors duration-500 z-10 pointer-events-none"></div>
+                            <img src="uploads/torsion.jpeg" alt="Torsion Springs" class="w-full h-full object-contain mix-blend-multiply contrast-125 drop-shadow-2xl group-hover:scale-110 transition-transform duration-700 ease-out" />
+                        </div>
+                        <h3 class="text-xl md:text-2xl font-bold mb-2 text-slate-900 dark:text-white uppercase tracking-wide">Torsion Springs</h3>
+                        <p class="text-[10px] md:text-xs font-bold mb-4 uppercase tracking-widest text-brand-primary dynamic-color">Reliable Angular Perf.</p>
+                        <p class="text-slate-700 dark:text-slate-300 text-xs md:text-sm leading-relaxed font-medium mt-auto">Tailored leg configurations (axial, tangential, radial) delivering precise rotational torque and repeatable angular deflection.</p>
+                    </div>
+
+                    <!-- Card 4: Die Springs -->
+                    <div class="slider-card min-w-[85vw] sm:min-w-[350px] md:min-w-[400px] glass-panel interactive-box p-6 md:p-8 rounded-2xl cursor-pointer flex flex-col relative group">
+                        <div class="w-full aspect-square relative rounded-xl overflow-hidden flex items-center justify-center bg-white border border-slate-200 dark:border-white/10 p-4 mb-6 shadow-inner transition-colors duration-500 group-hover:border-brand-primary/30">
+                            <div class="absolute inset-0 bg-brand-primary/0 group-hover:bg-brand-primary/5 transition-colors duration-500 z-10 pointer-events-none"></div>
+                            <img src="uploads/dieSpring.jpeg" alt="Die Springs" class="w-full h-full object-contain mix-blend-multiply contrast-125 drop-shadow-2xl group-hover:scale-110 transition-transform duration-700 ease-out" />
+                        </div>
+                        <h3 class="text-xl md:text-2xl font-bold mb-2 text-slate-900 dark:text-white uppercase tracking-wide">Die Springs</h3>
+                        <p class="text-[10px] md:text-xs font-bold mb-4 uppercase tracking-widest text-brand-primary dynamic-color">High-Stress Stamping</p>
+                        <p class="text-slate-700 dark:text-slate-300 text-xs md:text-sm leading-relaxed font-medium mt-auto">Heavy-duty industrial coils designed for injection molding and stamping presses, finished in industrial black for ultimate endurance.</p>
+                    </div>
+
+                    <!-- Card 5: Conical Springs -->
+                    <div class="slider-card min-w-[85vw] sm:min-w-[350px] md:min-w-[400px] glass-panel interactive-box p-6 md:p-8 rounded-2xl cursor-pointer flex flex-col relative group">
+                        <div class="w-full aspect-square relative rounded-xl overflow-hidden flex items-center justify-center bg-white border border-slate-200 dark:border-white/10 p-4 mb-6 shadow-inner transition-colors duration-500 group-hover:border-brand-primary/30">
+                            <div class="absolute inset-0 bg-brand-primary/0 group-hover:bg-brand-primary/5 transition-colors duration-500 z-10 pointer-events-none"></div>
+                            <img src="uploads/conical.jpeg" alt="Conical Springs" class="w-full h-full object-contain mix-blend-multiply contrast-125 drop-shadow-2xl group-hover:scale-110 transition-transform duration-700 ease-out" />
+                        </div>
+                        <h3 class="text-xl md:text-2xl font-bold mb-2 text-slate-900 dark:text-white uppercase tracking-wide">Conical Springs</h3>
+                        <p class="text-[10px] md:text-xs font-bold mb-4 uppercase tracking-widest text-brand-primary dynamic-color">Progressive Load</p>
+                        <p class="text-slate-700 dark:text-slate-300 text-xs md:text-sm leading-relaxed font-medium mt-auto">Variable pitch and tapered coil designs engineered to provide a non-linear spring rate and telescoping space efficiency.</p>
+                    </div>
+
+                    <!-- Card 6: Custom Solutions -->
+                    <div class="slider-card min-w-[85vw] sm:min-w-[350px] md:min-w-[400px] glass-panel interactive-box p-6 md:p-8 rounded-2xl cursor-pointer flex flex-col relative group">
+                        <div class="w-full aspect-square relative rounded-xl overflow-hidden flex items-center justify-center bg-white border border-slate-200 dark:border-white/10 p-4 mb-6 shadow-inner transition-colors duration-500 group-hover:border-brand-primary/30">
+                            <div class="absolute inset-0 bg-brand-primary/0 group-hover:bg-brand-primary/5 transition-colors duration-500 z-10 pointer-events-none"></div>
+                            <img src="uploads/custom.jpeg" alt="Custom Conical Springs" class="w-full h-full object-contain mix-blend-multiply contrast-125 drop-shadow-2xl group-hover:scale-110 transition-transform duration-700 ease-out" />
+                        </div>
+                        <h3 class="text-xl md:text-2xl font-bold mb-2 text-slate-900 dark:text-white uppercase tracking-wide">Custom Solutions</h3>
+                        <p class="text-[10px] md:text-xs font-bold mb-4 uppercase tracking-widest text-brand-primary dynamic-color">Bespoke Geometries</p>
+                        <p class="text-slate-700 dark:text-slate-300 text-xs md:text-sm leading-relaxed font-medium mt-auto">Unique geometries designed for non-standard space constraints, bespoke engineering challenges, and highly specific load requirements.</p>
+                    </div>
+
+                </div>
+
+                <!-- Right Navigation Arrow -->
+                <button onclick="document.getElementById('product-slider').scrollBy({left: 400, behavior: 'smooth'})" 
+                        class="absolute right-0 md:right-8 top-1/2 -translate-y-1/2 z-20 w-12 h-12 rounded-full glass-panel flex items-center justify-center text-slate-900 dark:text-white hover:text-brand-primary dynamic-color shadow-xl border border-white/20 hidden md:flex hover:scale-110 transition-transform">
+                    <i class="fa-solid fa-chevron-right text-lg"></i>
+                </button>
+                
+            </div>
+        </section>
+
+        <!-- ─── 6. ABOUT / FEATURES ─── -->
+        <section id="about" class="max-w-7xl mx-auto w-full zone-accent4">
+            <div class="text-center max-w-3xl mx-auto mb-12 md:mb-16" data-aos="fade-up">
+                <span class="text-brand-primary dynamic-color text-[10px] md:text-xs font-bold uppercase tracking-widest px-3 py-1 rounded">Why Anjani</span>
+                <h2 class="text-3xl md:text-4xl font-bold font-display text-slate-900 dark:text-white mt-3">Uncompromising <span class="gradient-text dynamic-color">Structural Integrity</span></h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 md:gap-8">
+                <div class="glass-panel tone-white interactive-box p-6 md:p-8 rounded-2xl cursor-pointer" data-aos="fade-up" data-aos-delay="100">
+                    <div class="w-12 h-12 md:w-14 md:h-14 rounded-xl theme-icon-box flex items-center justify-center mb-5 md:mb-6 shadow-inner">
+                        <i class="fa-solid fa-microscope text-brand-primary dynamic-color text-xl md:text-2xl box-icon"></i>
+                    </div>
+                    <h3 class="text-lg md:text-xl font-bold mb-2 md:mb-3 text-slate-900 dark:text-white">Metallurgical Excellence</h3>
+                    <p class="text-slate-700 dark:text-slate-200 text-xs md:text-sm leading-relaxed font-medium">Verified grade alloys including Inconel, Chrome Silicon, and high-tensile Carbon Steel.</p>
+                </div>
+                
+                <div class="glass-panel tone-steel interactive-box p-6 md:p-8 rounded-2xl cursor-pointer" data-aos="fade-up" data-aos-delay="200">
+                    <div class="w-12 h-12 md:w-14 md:h-14 rounded-xl theme-icon-box flex items-center justify-center mb-5 md:mb-6 shadow-inner">
+                        <i class="fa-solid fa-gauge-high text-brand-primary dynamic-color text-xl md:text-2xl box-icon"></i>
+                    </div>
+                    <h3 class="text-lg md:text-xl font-bold mb-2 md:mb-3 text-slate-900 dark:text-white">Stress Relief Profiling</h3>
+                    <p class="text-slate-700 dark:text-slate-200 text-xs md:text-sm leading-relaxed font-medium">Controlled automated furnaces release residual coiling stress, giving superior resistance.</p>
+                </div>
+                
+                <div class="glass-panel tone-bronze interactive-box p-6 md:p-8 rounded-2xl cursor-pointer" data-aos="fade-up" data-aos-delay="300">
+                    <div class="w-12 h-12 md:w-14 md:h-14 rounded-xl theme-icon-box flex items-center justify-center mb-5 md:mb-6 shadow-inner">
+                        <i class="fa-solid fa-shield-halved text-brand-primary dynamic-color text-xl md:text-2xl box-icon"></i>
+                    </div>
+                    <h3 class="text-lg md:text-xl font-bold mb-2 md:mb-3 text-slate-900 dark:text-white">Heavy Corrosion Defense</h3>
+                    <p class="text-slate-700 dark:text-slate-200 text-xs md:text-sm leading-relaxed font-medium">Zinc plating, epoxy coatings, dacromet lining, or chemical blackening to survive harsh environments.</p>
+                </div>
+
+                <div class="glass-panel tone-gold interactive-box p-6 md:p-8 rounded-2xl cursor-pointer" data-aos="fade-up" data-aos-delay="400">
+                    <div class="w-12 h-12 md:w-14 md:h-14 rounded-xl theme-icon-box flex items-center justify-center mb-5 md:mb-6 shadow-inner">
+                        <i class="fa-solid fa-flask-vial text-brand-primary dynamic-color text-xl md:text-2xl box-icon"></i>
+                    </div>
+                    <h3 class="text-lg md:text-xl font-bold mb-2 md:mb-3 text-slate-900 dark:text-white">In-House Testing Lab</h3>
+                    <p class="text-slate-700 dark:text-slate-200 text-xs md:text-sm leading-relaxed font-medium">Load-deflection, fatigue-life, and dimensional inspection on every batch before it leaves our facility.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ─── 6.5 OUR PROCESS ─── -->
+        <section id="process" class="max-w-7xl mx-auto w-full zone-accent2">
+            <div class="text-center max-w-3xl mx-auto mb-12 md:mb-16" data-aos="fade-up">
+                <span class="text-accent2 badge-accent2 text-[10px] md:text-xs font-bold uppercase tracking-widest px-3 py-1 rounded-full">How We Work</span>
+                <h2 class="text-3xl md:text-4xl font-bold font-display text-slate-900 dark:text-white mt-3">From Drawing to <span class="gradient-text-accent2">Delivered Spring</span></h2>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 md:gap-8">
+                <div class="glass-panel interactive-box p-6 md:p-8 rounded-2xl cursor-pointer relative" data-aos="fade-up" data-aos-delay="100">
+                    <span class="text-4xl md:text-5xl font-display font-bold text-brand-primary/20 dynamic-color absolute top-4 right-5">01</span>
+                    <div class="w-12 h-12 md:w-14 md:h-14 rounded-xl accent2-icon-box flex items-center justify-center mb-5 md:mb-6 shadow-inner">
+                        <i class="fa-solid fa-pen-ruler text-accent2 text-xl md:text-2xl box-icon"></i>
+                    </div>
+                    <h3 class="text-lg md:text-xl font-bold mb-2 md:mb-3 text-slate-900 dark:text-white">Design & DFM</h3>
+                    <p class="text-slate-700 dark:text-slate-200 text-xs md:text-sm leading-relaxed font-medium">We review your spec sheet or drawing and optimize wire diameter, coil geometry, and material grade.</p>
+                </div>
+
+                <div class="glass-panel interactive-box p-6 md:p-8 rounded-2xl cursor-pointer relative" data-aos="fade-up" data-aos-delay="200">
+                    <span class="text-4xl md:text-5xl font-display font-bold text-brand-primary/20 dynamic-color absolute top-4 right-5">02</span>
+                    <div class="w-12 h-12 md:w-14 md:h-14 rounded-xl accent2-icon-box flex items-center justify-center mb-5 md:mb-6 shadow-inner">
+                        <i class="fa-solid fa-industry text-accent2 text-xl md:text-2xl box-icon"></i>
+                    </div>
+                    <h3 class="text-lg md:text-xl font-bold mb-2 md:mb-3 text-slate-900 dark:text-white">CNC Coiling</h3>
+                    <p class="text-slate-700 dark:text-slate-200 text-xs md:text-sm leading-relaxed font-medium">Multi-axis CNC coiling machines hold tight tolerances across every single run, small or large.</p>
+                </div>
+
+                <div class="glass-panel interactive-box p-6 md:p-8 rounded-2xl cursor-pointer relative" data-aos="fade-up" data-aos-delay="300">
+                    <span class="text-4xl md:text-5xl font-display font-bold text-brand-primary/20 dynamic-color absolute top-4 right-5">03</span>
+                    <div class="w-12 h-12 md:w-14 md:h-14 rounded-xl accent2-icon-box flex items-center justify-center mb-5 md:mb-6 shadow-inner">
+                        <i class="fa-solid fa-fire text-accent2 text-xl md:text-2xl box-icon"></i>
+                    </div>
+                    <h3 class="text-lg md:text-xl font-bold mb-2 md:mb-3 text-slate-900 dark:text-white">Heat Treat & Finish</h3>
+                    <p class="text-slate-700 dark:text-slate-200 text-xs md:text-sm leading-relaxed font-medium">Stress relieving, shot peening, and protective coatings applied for maximum fatigue resistance.</p>
+                </div>
+
+                <div class="glass-panel interactive-box p-6 md:p-8 rounded-2xl cursor-pointer relative" data-aos="fade-up" data-aos-delay="400">
+                    <span class="text-4xl md:text-5xl font-display font-bold text-brand-primary/20 dynamic-color absolute top-4 right-5">04</span>
+                    <div class="w-12 h-12 md:w-14 md:h-14 rounded-xl accent2-icon-box flex items-center justify-center mb-5 md:mb-6 shadow-inner">
+                        <i class="fa-solid fa-truck-fast text-accent2 text-xl md:text-2xl box-icon"></i>
+                    </div>
+                    <h3 class="text-lg md:text-xl font-bold mb-2 md:mb-3 text-slate-900 dark:text-white">QC & Dispatch</h3>
+                    <p class="text-slate-700 dark:text-slate-200 text-xs md:text-sm leading-relaxed font-medium">100% batch inspection with detailed reports, then packed and dispatched on schedule.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ─── 6.6 INDUSTRIES WE SERVE ─── -->
+        <section id="industries" class="max-w-7xl mx-auto w-full zone-accent5">
+            <div class="text-center max-w-3xl mx-auto mb-12 md:mb-16" data-aos="fade-up">
+                <span class="text-accent5 badge-accent5 text-[10px] md:text-xs font-bold uppercase tracking-widest px-3 py-1 rounded-full">Where We Deliver</span>
+                <h2 class="text-3xl md:text-4xl font-bold font-display text-slate-900 dark:text-white mt-3">Trusted Across <span class="gradient-text-accent5">Critical Industries</span></h2>
+            </div>
+
+            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4 md:gap-6">
+                <div class="glass-panel interactive-box p-5 md:p-6 rounded-2xl cursor-pointer flex flex-col items-center text-center gap-3" data-aos="fade-up" data-aos-delay="50">
+                    <div class="accent5-icon-box !w-14 !h-14 md:!w-16 md:!h-16 !rounded-full flex items-center justify-center mx-auto"><i class="fa-solid fa-car-side text-accent5 text-xl md:text-2xl box-icon"></i></div>
+                    <p class="text-xs md:text-sm font-bold text-slate-900 dark:text-white">Automotive</p>
+                </div>
+                <div class="glass-panel interactive-box p-5 md:p-6 rounded-2xl cursor-pointer flex flex-col items-center text-center gap-3" data-aos="fade-up" data-aos-delay="100">
+                    <div class="accent5-icon-box !w-14 !h-14 md:!w-16 md:!h-16 !rounded-full flex items-center justify-center mx-auto"><i class="fa-solid fa-train text-accent5 text-xl md:text-2xl box-icon"></i></div>
+                    <p class="text-xs md:text-sm font-bold text-slate-900 dark:text-white">Railways</p>
+                </div>
+                <div class="glass-panel interactive-box p-5 md:p-6 rounded-2xl cursor-pointer flex flex-col items-center text-center gap-3" data-aos="fade-up" data-aos-delay="150">
+                    <div class="accent5-icon-box !w-14 !h-14 md:!w-16 md:!h-16 !rounded-full flex items-center justify-center mx-auto"><i class="fa-solid fa-shield text-accent5 text-xl md:text-2xl box-icon"></i></div>
+                    <p class="text-xs md:text-sm font-bold text-slate-900 dark:text-white">Defense</p>
+                </div>
+                <div class="glass-panel interactive-box p-5 md:p-6 rounded-2xl cursor-pointer flex flex-col items-center text-center gap-3" data-aos="fade-up" data-aos-delay="200">
+                    <div class="accent5-icon-box !w-14 !h-14 md:!w-16 md:!h-16 !rounded-full flex items-center justify-center mx-auto"><i class="fa-solid fa-microchip text-accent5 text-xl md:text-2xl box-icon"></i></div>
+                    <p class="text-xs md:text-sm font-bold text-slate-900 dark:text-white">Electronics</p>
+                </div>
+                <div class="glass-panel interactive-box p-5 md:p-6 rounded-2xl cursor-pointer flex flex-col items-center text-center gap-3" data-aos="fade-up" data-aos-delay="250">
+                    <div class="accent5-icon-box !w-14 !h-14 md:!w-16 md:!h-16 !rounded-full flex items-center justify-center mx-auto"><i class="fa-solid fa-tractor text-accent5 text-xl md:text-2xl box-icon"></i></div>
+                    <p class="text-xs md:text-sm font-bold text-slate-900 dark:text-white">Agriculture</p>
+                </div>
+                <div class="glass-panel interactive-box p-5 md:p-6 rounded-2xl cursor-pointer flex flex-col items-center text-center gap-3" data-aos="fade-up" data-aos-delay="300">
+                    <div class="accent5-icon-box !w-14 !h-14 md:!w-16 md:!h-16 !rounded-full flex items-center justify-center mx-auto"><i class="fa-solid fa-gears text-accent5 text-xl md:text-2xl box-icon"></i></div>
+                    <p class="text-xs md:text-sm font-bold text-slate-900 dark:text-white">Heavy Machinery</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ─── 6.7 CERTIFICATION MARQUEE (NEW) ─── -->
+        <section class="max-w-7xl mx-auto w-full zone-accent2">
+            <div class="glass-panel rounded-2xl py-5 marquee-mask overflow-hidden">
+                <div class="marquee-track gap-10 md:gap-16 px-8">
+                    <div class="flex items-center gap-10 md:gap-16 shrink-0">
+                        <span class="flex items-center gap-2 text-xs md:text-sm font-bold text-slate-700 dark:text-slate-200 whitespace-nowrap"><i class="fa-solid fa-certificate text-accent2"></i> ISO 9001:2015</span>
+                        <span class="flex items-center gap-2 text-xs md:text-sm font-bold text-slate-700 dark:text-slate-200 whitespace-nowrap"><i class="fa-solid fa-shield-halved text-accent2"></i> IATF 16949 Ready</span>
+                        <span class="flex items-center gap-2 text-xs md:text-sm font-bold text-slate-700 dark:text-slate-200 whitespace-nowrap"><i class="fa-solid fa-industry text-accent2"></i> RoHS Compliant</span>
+                        <span class="flex items-center gap-2 text-xs md:text-sm font-bold text-slate-700 dark:text-slate-200 whitespace-nowrap"><i class="fa-solid fa-flask-vial text-accent2"></i> Salt-Spray Tested</span>
+                        <span class="flex items-center gap-2 text-xs md:text-sm font-bold text-slate-700 dark:text-slate-200 whitespace-nowrap"><i class="fa-solid fa-globe text-accent2"></i> Export Certified</span>
+                        <span class="flex items-center gap-2 text-xs md:text-sm font-bold text-slate-700 dark:text-slate-200 whitespace-nowrap"><i class="fa-solid fa-recycle text-accent2"></i> Sustainable Sourcing</span>
+                    </div>
+                    <div class="flex items-center gap-10 md:gap-16 shrink-0" aria-hidden="true">
+                        <span class="flex items-center gap-2 text-xs md:text-sm font-bold text-slate-700 dark:text-slate-200 whitespace-nowrap"><i class="fa-solid fa-certificate text-accent2"></i> ISO 9001:2015</span>
+                        <span class="flex items-center gap-2 text-xs md:text-sm font-bold text-slate-700 dark:text-slate-200 whitespace-nowrap"><i class="fa-solid fa-shield-halved text-accent2"></i> IATF 16949 Ready</span>
+                        <span class="flex items-center gap-2 text-xs md:text-sm font-bold text-slate-700 dark:text-slate-200 whitespace-nowrap"><i class="fa-solid fa-industry text-accent2"></i> RoHS Compliant</span>
+                        <span class="flex items-center gap-2 text-xs md:text-sm font-bold text-slate-700 dark:text-slate-200 whitespace-nowrap"><i class="fa-solid fa-flask-vial text-accent2"></i> Salt-Spray Tested</span>
+                        <span class="flex items-center gap-2 text-xs md:text-sm font-bold text-slate-700 dark:text-slate-200 whitespace-nowrap"><i class="fa-solid fa-globe text-accent2"></i> Export Certified</span>
+                        <span class="flex items-center gap-2 text-xs md:text-sm font-bold text-slate-700 dark:text-slate-200 whitespace-nowrap"><i class="fa-solid fa-recycle text-accent2"></i> Sustainable Sourcing</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ─── 6.8 TESTIMONIALS (NEW) ─── -->
+        <section id="testimonials" class="max-w-7xl mx-auto w-full zone-accent3">
+            <div class="text-center max-w-3xl mx-auto mb-12 md:mb-16" data-aos="fade-up">
+                <span class="text-accent3 badge-accent3 text-[10px] md:text-xs font-bold uppercase tracking-widest px-3 py-1 rounded-full">Client Trust</span>
+                <h2 class="text-3xl md:text-4xl font-bold font-display text-slate-900 dark:text-white mt-3">What Our <span class="gradient-text-accent3">Partners Say</span></h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8">
+                <div class="glass-panel interactive-box tilt-card p-6 md:p-8 rounded-2xl" data-aos="zoom-in" data-aos-delay="100">
+                    <div class="flex gap-1 text-amber-400 mb-4">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    </div>
+                    <p class="text-sm md:text-base text-slate-700 dark:text-slate-200 leading-relaxed font-medium mb-6">"Anjani Spring delivered a batch of custom torsion springs that passed every fatigue test on the first run. Their DFM feedback alone saved us weeks."</p>
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-full accent3-icon-box flex items-center justify-center font-bold text-accent3">RK</div>
+                        <div>
+                            <p class="text-sm font-bold text-slate-900 dark:text-white">Rakesh Kulkarni</p>
+                            <p class="text-xs text-slate-500 dark:text-slate-400">Procurement Head, Auto-Tier Components</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="glass-panel interactive-box tilt-card p-6 md:p-8 rounded-2xl" data-aos="zoom-in" data-aos-delay="200">
+                    <div class="flex gap-1 text-amber-400 mb-4">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    </div>
+                    <p class="text-sm md:text-base text-slate-700 dark:text-slate-200 leading-relaxed font-medium mb-6">"We switched three vendors before finding consistent tolerances. Anjani's QC reports are the most detailed we've received in 12 years of sourcing."</p>
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-full accent3-icon-box flex items-center justify-center font-bold text-accent3">SN</div>
+                        <div>
+                            <p class="text-sm font-bold text-slate-900 dark:text-white">Sunita Nair</p>
+                            <p class="text-xs text-slate-500 dark:text-slate-400">Quality Manager, Railway Fittings Ltd.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="glass-panel interactive-box tilt-card p-6 md:p-8 rounded-2xl" data-aos="zoom-in" data-aos-delay="300">
+                    <div class="flex gap-1 text-amber-400 mb-4">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star-half-stroke"></i>
+                    </div>
+                    <p class="text-sm md:text-base text-slate-700 dark:text-slate-200 leading-relaxed font-medium mb-6">"Fast turnaround on a low-volume prototype run, then seamless scale-up to full production. Exactly the kind of partner a growing OEM needs."</p>
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-full accent3-icon-box flex items-center justify-center font-bold text-accent3">AV</div>
+                        <div>
+                            <p class="text-sm font-bold text-slate-900 dark:text-white">Arjun Verma</p>
+                            <p class="text-xs text-slate-500 dark:text-slate-400">Founder, Verma Agri Equipments</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ─── 7. CONTACT ─── -->
+        <section id="contact" class="max-w-6xl mx-auto w-full">
+            <div class="text-center max-w-3xl mx-auto mb-10 md:mb-14" data-aos="fade-up">
+                <span class="text-brand-primary dynamic-color text-[10px] md:text-xs font-bold uppercase tracking-widest px-3 py-1 rounded">Get in Touch</span>
+                <h2 class="text-3xl md:text-4xl font-bold font-display text-slate-900 dark:text-white mt-3">Let's Engineer Your <span class="gradient-text dynamic-color">Next Spring</span></h2>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-5 gap-6 md:gap-8">
+
+                <!-- Contact Info Sidebar -->
+                <div class="lg:col-span-2 glass-panel interactive-box p-6 md:p-10 rounded-3xl flex flex-col gap-6 md:gap-8" data-aos="fade-up">
+                    <div>
+                        <h3 class="text-lg md:text-xl font-bold text-slate-900 dark:text-white mb-1">Talk to Our Engineers</h3>
+                        <p class="text-slate-700 dark:text-slate-300 text-xs md:text-sm font-medium leading-relaxed">Share your spec sheet or drawing — our team responds with a technical quote within 24 hours.</p>
+                    </div>
+                    <div class="flex items-start gap-4">
+                        <div class="w-10 h-10 md:w-12 md:h-12 shrink-0 rounded-xl bg-slate-200/50 dark:bg-white/10 flex items-center justify-center border border-white/20">
+                            <i class="fa-solid fa-phone text-brand-primary dynamic-color"></i>
+                        </div>
+                        <div>
+                            <p class="text-[10px] md:text-xs font-bold uppercase tracking-widest text-slate-500 dark:text-slate-400">Call Us</p>
+                            <a href="tel:+911234567890" class="text-sm md:text-base font-bold text-slate-900 dark:text-white hover:text-brand-primary dynamic-color">+91 12345 67890</a>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-4">
+                        <div class="w-10 h-10 md:w-12 md:h-12 shrink-0 rounded-xl bg-slate-200/50 dark:bg-white/10 flex items-center justify-center border border-white/20">
+                            <i class="fa-solid fa-envelope text-brand-primary dynamic-color"></i>
+                        </div>
+                        <div>
+                            <p class="text-[10px] md:text-xs font-bold uppercase tracking-widest text-slate-500 dark:text-slate-400">Email Us</p>
+                            <a href="mailto:sales@anjanispring.com" class="text-sm md:text-base font-bold text-slate-900 dark:text-white hover:text-brand-primary dynamic-color break-all">sales@anjanispring.com</a>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-4">
+                        <div class="w-10 h-10 md:w-12 md:h-12 shrink-0 rounded-xl bg-slate-200/50 dark:bg-white/10 flex items-center justify-center border border-white/20">
+                            <i class="fa-solid fa-location-dot text-brand-primary dynamic-color"></i>
+                        </div>
+                        <div>
+                            <p class="text-[10px] md:text-xs font-bold uppercase tracking-widest text-slate-500 dark:text-slate-400">Factory Location</p>
+                            <p class="text-sm md:text-base font-bold text-slate-900 dark:text-white">Industrial Area, India</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-4">
+                        <div class="w-10 h-10 md:w-12 md:h-12 shrink-0 rounded-xl bg-slate-200/50 dark:bg-white/10 flex items-center justify-center border border-white/20">
+                            <i class="fa-solid fa-clock text-brand-primary dynamic-color"></i>
+                        </div>
+                        <div>
+                            <p class="text-[10px] md:text-xs font-bold uppercase tracking-widest text-slate-500 dark:text-slate-400">Working Hours</p>
+                            <p class="text-sm md:text-base font-bold text-slate-900 dark:text-white">Mon – Sat, 9:00 AM – 7:00 PM</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Contact Form -->
+                <div class="lg:col-span-3 glass-panel interactive-box p-6 md:p-10 rounded-3xl" data-aos="fade-up" data-aos-delay="100">
+                <form class="space-y-5 md:space-y-6">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-5 md:gap-6">
+                        <div>
+                            <label class="block text-[10px] md:text-xs font-bold uppercase text-slate-800 dark:text-slate-200 mb-2">Company</label>
+                            <input type="text" required class="w-full bg-white/50 dark:bg-black/30 border border-slate-300 dark:border-white/20 rounded-xl px-4 py-3 md:py-3.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-primary transition" placeholder="Engineering Ltd." />
+                        </div>
+                        <div>
+                            <label class="block text-[10px] md:text-xs font-bold uppercase text-slate-800 dark:text-slate-200 mb-2">E-mail</label>
+                            <input type="email" required class="w-full bg-white/50 dark:bg-black/30 border border-slate-300 dark:border-white/20 rounded-xl px-4 py-3 md:py-3.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-primary transition" placeholder="engineer@entity.com" />
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-5 md:gap-6">
+                        <div>
+                            <label class="block text-[10px] md:text-xs font-bold uppercase text-slate-800 dark:text-slate-200 mb-2">Phone</label>
+                            <input type="tel" class="w-full bg-white/50 dark:bg-black/30 border border-slate-300 dark:border-white/20 rounded-xl px-4 py-3 md:py-3.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-primary transition" placeholder="+91 98765 43210" />
+                        </div>
+                        <div>
+                            <label class="block text-[10px] md:text-xs font-bold uppercase text-slate-800 dark:text-slate-200 mb-2">Spring Type</label>
+                            <select class="w-full bg-white/50 dark:bg-black/30 border border-slate-300 dark:border-white/20 rounded-xl px-4 py-3 md:py-3.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-primary transition">
+                                <option>Compression</option>
+                                <option>Tension</option>
+                                <option>Torsion</option>
+                                <option>Die Spring</option>
+                                <option>Conical</option>
+                                <option>Custom Solution</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-[10px] md:text-xs font-bold uppercase text-slate-800 dark:text-slate-200 mb-2">Requirement Details</label>
+                        <textarea rows="4" class="w-full bg-white/50 dark:bg-black/30 border border-slate-300 dark:border-white/20 rounded-xl px-4 py-3 md:py-3.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-primary transition resize-none" placeholder="Dimensions, load requirement, quantity, material preference..."></textarea>
+                    </div>
+                    <button type="submit" class="w-full py-3.5 md:py-4 bg-brand-primary hover:bg-brand-primaryDark dynamic-color text-white font-bold rounded-xl transition-all duration-300 shadow-lg hover:shadow-[0_10px_20px_-10px_var(--theme-glow)] hover:-translate-y-1 text-xs md:text-sm uppercase tracking-wider flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-paper-plane"></i> Submit Secure Quote
+                    </button>
+                </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- ─── FOOTER ─── -->
+        <footer class="border-t border-slate-200 dark:border-white/5 glass-panel py-10 md:py-14 mt-8 md:mt-12 rounded-3xl mx-auto w-full max-w-7xl">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 md:gap-6 px-6 md:px-10 text-center md:text-left">
+                <div class="md:col-span-2">
+                    <h4 class="text-lg md:text-xl font-bold tracking-tight text-slate-900 dark:text-white">ANJANI<span class="text-brand-primary dynamic-color">SPRING</span></h4>
+                    <p class="text-xs md:text-sm text-slate-700 dark:text-slate-300 mt-3 font-medium leading-relaxed max-w-sm mx-auto md:mx-0">Precision-engineered industrial springs manufactured to ISO 9001:2015 standards — built to perform under pressure, cycle after cycle.</p>
+                    <div class="flex items-center justify-center md:justify-start gap-3 mt-5">
+                        <a href="#" class="w-9 h-9 rounded-full bg-slate-200/50 dark:bg-white/10 border border-slate-300 dark:border-white/10 flex items-center justify-center text-slate-800 dark:text-slate-100 hover:bg-brand-primary hover:text-white transition-all duration-300"><i class="fa-brands fa-linkedin-in text-sm"></i></a>
+                        <a href="#" class="w-9 h-9 rounded-full bg-slate-200/50 dark:bg-white/10 border border-slate-300 dark:border-white/10 flex items-center justify-center text-slate-800 dark:text-slate-100 hover:bg-brand-primary hover:text-white transition-all duration-300"><i class="fa-brands fa-whatsapp text-sm"></i></a>
+                        <a href="#" class="w-9 h-9 rounded-full bg-slate-200/50 dark:bg-white/10 border border-slate-300 dark:border-white/10 flex items-center justify-center text-slate-800 dark:text-slate-100 hover:bg-brand-primary hover:text-white transition-all duration-300"><i class="fa-brands fa-x-twitter text-sm"></i></a>
+                        <a href="#" class="w-9 h-9 rounded-full bg-slate-200/50 dark:bg-white/10 border border-slate-300 dark:border-white/10 flex items-center justify-center text-slate-800 dark:text-slate-100 hover:bg-brand-primary hover:text-white transition-all duration-300"><i class="fa-brands fa-instagram text-sm"></i></a>
+                    </div>
+                </div>
+
+                <div>
+                    <h5 class="text-[10px] md:text-xs font-bold uppercase tracking-widest text-slate-500 dark:text-slate-400 mb-4">Quick Links</h5>
+                    <div class="flex flex-col gap-2.5 text-sm font-semibold">
+                        <a href="#about" class="text-slate-800 dark:text-slate-200 hover:text-brand-primary dynamic-color transition">About Us</a>
+                        <a href="#products" class="text-slate-800 dark:text-slate-200 hover:text-brand-primary dynamic-color transition">Products</a>
+                        <a href="#industries" class="text-slate-800 dark:text-slate-200 hover:text-brand-primary dynamic-color transition">Industries</a>
+                        <a href="#process" class="text-slate-800 dark:text-slate-200 hover:text-brand-primary dynamic-color transition">Our Process</a>
+                        <a href="#testimonials" class="text-slate-800 dark:text-slate-200 hover:text-brand-primary dynamic-color transition">Reviews</a>
+                    </div>
+                </div>
+
+                <div>
+                    <h5 class="text-[10px] md:text-xs font-bold uppercase tracking-widest text-slate-500 dark:text-slate-400 mb-4">Get in Touch</h5>
+                    <div class="flex flex-col gap-2.5 text-sm font-semibold text-slate-800 dark:text-slate-200">
+                        <a href="tel:+911234567890" class="hover:text-brand-primary dynamic-color transition"><i class="fa-solid fa-phone text-brand-primary dynamic-color mr-2"></i>+91 12345 67890</a>
+                        <a href="mailto:sales@anjanispring.com" class="hover:text-brand-primary dynamic-color transition break-all"><i class="fa-solid fa-envelope text-brand-primary dynamic-color mr-2"></i>sales@anjanispring.com</a>
+                        <span><i class="fa-solid fa-location-dot text-brand-primary dynamic-color mr-2"></i>Industrial Area, India</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="border-t border-slate-200 dark:border-white/5 mt-8 pt-6 px-6 md:px-10 text-center">
+                <p class="text-[10px] md:text-xs text-slate-700 dark:text-slate-300 font-medium">© 2026 Anjani Spring Co. All rights reserved. · Engineered with precision in India 🇮🇳</p>
+            </div>
+        </footer>
+
+    </div>
+
+    <!-- ─── STICKY FLOATING CTA ─── -->
+    <div id="sticky-cta">
+        <a href="#contact" class="flex items-center gap-2 px-5 py-3.5 rounded-full bg-brand-primary dynamic-color text-white font-bold text-xs md:text-sm">
+            <i class="fa-solid fa-paper-plane"></i> Get a Quote
+        </a>
+    </div>
+
+    <!-- ─── SCRIPTS ─── -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+    <script>
+        // Initialize Animations
+        AOS.init({ duration: 800, once: true, offset: 50 });
+
+        // Scroll Progress Bar
+        const progressBar = document.getElementById('scroll-progress');
+        window.addEventListener('scroll', () => {
+            const scrollTop = window.scrollY;
+            const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+            progressBar.style.width = (scrollTop / docHeight) * 100 + '%';
+        });
+
+        // ── Premium 3D Canvas ──
+        const container = document.getElementById('canvas-3d-container');
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(45, window.innerWidth / window.innerHeight, 0.1, 1000);
+        const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true, powerPreference: "high-performance" });
+        
+        // Responsive renderer setup
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+        container.appendChild(renderer.domElement);
+
+        const keyLight = new THREE.DirectionalLight(0xffffff, 3.0);
+        keyLight.position.set(20, 30, 20);
+        scene.add(keyLight);
+        
+        const rimLight = new THREE.DirectionalLight(0xE8CD8A, 8.0);
+        rimLight.position.set(0, -20, -30);
+        scene.add(rimLight);
+        
+        const ambientLight = new THREE.AmbientLight(0xffffff, 1.5);
+        scene.add(ambientLight);
+
+        // Adjust camera distance for mobile so object isn't cut off
+        camera.position.z = window.innerWidth < 768 ? 45 : 35; 
+
+        // Metallic gold/bronze finish matching the logo's coiled ribbon
+        const springMaterial = new THREE.MeshPhysicalMaterial({ color: 0x2A2F3A, metalness: 0.9, roughness: 0.15, clearcoat: 1.0 });
+        const springGroup = new THREE.Group();
+        scene.add(springGroup);
+        
+        function buildSpringGeometry() {
+            const points = [];
+            for (let i = 0; i <= 600; i++) {
+                const t = i / 600; const angle = t * Math.PI * 2 * 8;
+                points.push(new THREE.Vector3( 10 * Math.cos(angle), (t - 0.5) * 35, 10 * Math.sin(angle) ));
+            }
+            return new THREE.TubeGeometry(new THREE.CatmullRomCurve3(points), 600, 1.5, 32, false);
+        }
+        springGroup.add(new THREE.Mesh(buildSpringGeometry(), springMaterial));
+
+        let time = 0;
+        function animate() {
+            requestAnimationFrame(animate);
+            time += 0.005;
+            springGroup.rotation.y += 0.003;
+            springGroup.rotation.x = Math.sin(time) * 0.1;
+            renderer.render(scene, camera);
+        }
+        animate();
+
+        // Responsive Resizing for 3D Canvas
+        window.addEventListener('resize', () => {
+            camera.aspect = window.innerWidth / window.innerHeight;
+            camera.position.z = window.innerWidth < 768 ? 45 : 35; // keep it in view on mobile
+            camera.updateProjectionMatrix();
+            renderer.setSize(window.innerWidth, window.innerHeight);
+        });
+
+        // ── Product Slider Auto-Play Logic ──
+        const slider = document.getElementById('product-slider');
+        let autoPlayInterval;
+        
+        function startAutoSlide() {
+            autoPlayInterval = setInterval(() => {
+                if (slider.scrollLeft + slider.clientWidth >= slider.scrollWidth - 10) {
+                    slider.scrollTo({ left: 0, behavior: 'smooth' });
+                } else {
+                    slider.scrollBy({ left: 350, behavior: 'smooth' });
+                }
+            }, 3500);
+        }
+
+        function stopAutoSlide() {
+            clearInterval(autoPlayInterval);
+        }
+
+        startAutoSlide();
+
+        slider.addEventListener('mouseenter', stopAutoSlide);
+        slider.addEventListener('mouseleave', startAutoSlide);
+        slider.addEventListener('touchstart', stopAutoSlide, { passive: true });
+        slider.addEventListener('touchend', startAutoSlide, { passive: true });
+
+        // ── Factory Video: sound toggle (video plays muted by default so autoplay works) ──
+        const factoryVideo = document.getElementById('factory-video');
+        const soundToggle = document.getElementById('video-sound-toggle');
+        if (factoryVideo && soundToggle) {
+            soundToggle.addEventListener('click', () => {
+                factoryVideo.muted = !factoryVideo.muted;
+                soundToggle.innerHTML = factoryVideo.muted
+                    ? '<i class="fa-solid fa-volume-xmark text-sm md:text-base"></i>'
+                    : '<i class="fa-solid fa-volume-high text-sm md:text-base"></i>';
+            });
+        }
+
+        // ── Preloader: hide once everything is ready ──
+        window.addEventListener('load', () => {
+            const preloader = document.getElementById('preloader');
+            setTimeout(() => preloader.classList.add('hidden'), 400);
+        });
+
+        // ── Custom Cursor Glow (desktop only) ──
+        const cursorGlow = document.getElementById('cursor-glow');
+        if (window.matchMedia('(pointer: fine)').matches && cursorGlow) {
+            let cgX = 0, cgY = 0, curX = 0, curY = 0;
+            window.addEventListener('mousemove', (e) => {
+                cgX = e.clientX; cgY = e.clientY;
+                cursorGlow.classList.add('active');
+            });
+            (function followCursor() {
+                curX += (cgX - curX) * 0.12;
+                curY += (cgY - curY) * 0.12;
+                cursorGlow.style.transform = `translate(${curX}px, ${curY}px) translate(-50%, -50%)`;
+                requestAnimationFrame(followCursor);
+            })();
+            document.addEventListener('mouseleave', () => cursorGlow.classList.remove('active'));
+        }
+
+        // ── Sticky Floating CTA: show after scrolling past hero ──
+        const stickyCta = document.getElementById('sticky-cta');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > window.innerHeight * 0.8) {
+                stickyCta.classList.add('show');
+            } else {
+                stickyCta.classList.remove('show');
+            }
+        });
+
+        // ── Count-Up Stats Animation (triggers once, on scroll into view) ──
+        const countEls = document.querySelectorAll('.count-up');
+        const countObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (!entry.isIntersecting) return;
+                const el = entry.target;
+                const target = parseFloat(el.dataset.target);
+                const decimals = parseInt(el.dataset.decimals || '0');
+                const suffix = el.dataset.suffix || '';
+                const duration = 1400;
+                const startTime = performance.now();
+                function tick(now) {
+                    const progress = Math.min((now - startTime) / duration, 1);
+                    const eased = 1 - Math.pow(1 - progress, 3);
+                    const value = target * eased;
+                    el.textContent = value.toFixed(decimals) + suffix;
+                    if (progress < 1) requestAnimationFrame(tick);
+                }
+                requestAnimationFrame(tick);
+                countObserver.unobserve(el);
+            });
+        }, { threshold: 0.5 });
+        countEls.forEach(el => countObserver.observe(el));
+
+        // ── 3D Tilt Effect on Cards (desktop only) ──
+        if (window.matchMedia('(pointer: fine)').matches) {
+            document.querySelectorAll('.tilt-card').forEach(card => {
+                card.addEventListener('mousemove', (e) => {
+                    const rect = card.getBoundingClientRect();
+                    const x = e.clientX - rect.left;
+                    const y = e.clientY - rect.top;
+                    const rotateX = ((y - rect.height / 2) / rect.height) * -8;
+                    const rotateY = ((x - rect.width / 2) / rect.width) * 8;
+                    card.style.transform = `perspective(800px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-4px)`;
+                });
+                card.addEventListener('mouseleave', () => {
+                    card.style.transform = 'perspective(800px) rotateX(0) rotateY(0) translateY(0)';
+                });
+            });
+        }
+    </script>
+</body>
+</html>
